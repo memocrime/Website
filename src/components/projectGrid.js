@@ -2,6 +2,8 @@ export function createGrid(field, projects, previewImg) {
 
   return [...projects].reverse().map((p) => {
 
+    // Creating the project pages
+
     const a = document.createElement('a');
     a.className = 'project';
     a.href = '#project/' + p.slug;

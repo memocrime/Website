@@ -52,12 +52,16 @@ function route(){
       <h1>${p.title}</h1>
       <p class="meta">${p.year} / ${p.tags.join(', ')}</p>
 
-      ${p.images.map((src) => `<img src="${src}" alt="${p.title}">`).join('')}
+      ${p.images.map((src, i) => {
+      const s = p.text?.[i];
+      return`
 
-      <p>${p.text}</p>
-      <pre><code>// boilerplate project code
-const project = { name: '${p.title}', year: ${p.year} };
-console.log(project);</code></pre>`;
+      <section class="block">
+        <img src="${src}" alt="${p.title}">
+        ${s ? `<h2>${s.heading}</h2><p>${s.text}</p>` : ''}
+      </section>`;
+      }).join('')}`;
+
       view.hidden = false;
       view.scrollTop = 0;
 }
