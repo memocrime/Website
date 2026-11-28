@@ -16,7 +16,7 @@
   --card-filter: none;
 
   /* project view nav gap */
-  --nav-w: 500px;
+  --nav-w: clamp(120px, 26vw, 500px);
 
   /* preview settings */
   --preview-scale: 0.6;
@@ -30,10 +30,10 @@
   --text-block-width: 420px;
 
   /* main content box */
-  --field-top: 170px; 
-  --field-bottom: 100px;
-  --field-left: 450px;
-  --field-right: 450px;
+  --field-top: clamp(54px, 23.5vw, 173px);
+  --field-bottom: clamp(28px, 23.5vw, 90px);
+  --field-left: clamp(140px, 23.5vw, 450px);
+  --field-right: clamp(140px, 23.5vw, 450px);
   --field-bg: var(--fg);
   --field-scaled: 44px;
 
