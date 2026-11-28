@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<!-- General Initialization Stuff. -->
+<!-- general initialization stuff. -->
 
 <html lang="en">
 <head>
@@ -9,52 +9,62 @@
 	<title>memocrime is my old name</title>
 	<link rel="stylesheet" href="./src/styles/style.css">  
 </head>
-	<!--No idea what the data avoid stuff does -->
 <body>
-	<div id="terminal" data-avoid aria-hidden="true"><span id="term-text"></span><span class="cursor"></span></div>
 
-	<a class="name" href="#projects" data-avoid>memocrime</a>
+	<a class="name" href="" data-avoid>memocrime</a>
 
-	<a class="links" href="https://linktr.ee/memocrime" data-avoid >my links</a>
+	<a class="links" href="https://linktr.ee/memocrime" target="_blank" data-avoid >my links</a>
 
 	<nav id="nav" aria-label="Sections" data-avoid>
 		<a href="#projects">projects</a>
 		<a href="#about">about me</a>
-		<a href="#contact">contact</a>
 		<a href="#gallery">gallery</a>
 	</nav>
 	
 	<main>
+		<section id="landing" aria-label="Landing" class="landing">
+			<h1>dylan cruz</h1>
+			<h1>(memocrime)</h1>
+			<h1>realtime artist/developer</h1>
+			<h1>------------------------------------------</h1>
+			<h1>!! website is WIP approach with caution !!</h1>
+		</section>
+
 		<section id="projects" aria-label="Projects">
+			<h2>projects</h2>
 			<div id="project-field"></div>
 		</section>
 
-		<section id="about" aria-label="About" class="page">
-			<h2>About Page</h2>
-			<p>amazing quick test bio to make sure index.html is working properly</p>
+		<section id="about" aria-label="About" class="about">
+			<h2>about</h2>
+			<p id="about-text-1"></p>
+			<p id="about-text-2"></p>
+			<p id="about-text-3"></p>
+			<p id="about-text-4"></p>
 		</section>
 
+<!-- WIP
 		<section id="contact" aria-label="Contact" class="page">
-			<h2>Contact Page</h2>
+			<h2>contact</h2>
 			<p>amazing quick test bio to make sure index.html is working properly</p>
 		</section>
+-->
 
-		<section id="gallery" aria-label="Gallery" class="page">
-			<h2>Gallery Page</h2>
+		<section id="gallery" aria-label="Gallery" class="gallery">
+			<h2>gallery</h2>
 			<div class="grid" id="gallery-grid"></div>
 		</section>
 	</main>
 	
-	<!-- Veil that covers the background in a lower opacity to expand the project out -->
+	<!-- veil that is revealed on preview hover -->
 	<div id="veil"></div>
 	
-	<!-- Preview that places the item in the center of the screen and adds a lil opacity fading animation -->
+	<!-- preview image --> 
 	<div id="preview"><img alt=""></div>
 
-	<!-- Creates the project view window that is hidden but set to false in the script when in project view -->	
+	<!-- creates the project view window -->
 	<article id="project-view" hidden></article>
 	
-	<!-- Adds in the script.js -->
 	<script type="module" src="./src/components/script.js"></script>
 </body>
 </html>
