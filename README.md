@@ -1,2 +1,4 @@
-# Website
-My simple  A E S T H E T I C website who knows if im gonna keep this repo but im trying it out for the time being
+# Portfolio Website
+- This is my simple portfolio website that I'm actively developing and updating as I get more acquainted with javascript, css and html.
+
+- This website is still a WIP which means certain functionality, like phone compatibility, isn't implemented yet.

@@ -15,6 +15,9 @@
   --gap-y: 40px;
   --card-filter: none;
 
+  /* pixel font multiplier (whole numbers only; raised on dense screens near the bottom of this file) */
+  --text-mult: 1; 
+
   /* project view nav gap */
   --nav-w: clamp(120px, 26vw, 500px);
 
@@ -33,7 +36,7 @@
   --field-top: clamp(54px, 23.5vw, 173px);
   --field-bottom: clamp(28px, 23.5vw, 90px);
   --field-left: clamp(140px, 23.5vw, 450px);
-  --field-right: clamp(140px, 23.5vw, 450px);
+  --field-right: clamp(24px, 23.5vw, 450px);
   --field-bg: var(--fg);
   --field-scaled: 44px;
 
@@ -50,10 +53,6 @@
   src: url("/assets/fonts/GeistFont.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
-}
-
-@media (max-width: 700px) {
-  :root { --nav-w: 120px; --field-left: 140px; --field-right: var(--pad-w); }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,7 +76,7 @@ body {
   background: none;
 }
 
-h1 { font-size: calc(var(--px) * 1); }
+h1 { font-size: calc(var(--px) * 1 * var(--text-mult)); }
 
 h2 { padding-bottom: 20px; }
 
@@ -92,14 +91,14 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--font);
   font-weight: 400;
   font-synthesis: none;
-  line-height: round(calc(var(--px) * 1.6), 1px); /* whole-pixel line box */
+  line-height: round(calc(var(--px) * 1.6 * var(--text-mult)), 1px); /* whole-pixel line box */
   font-kerning: none;
   font-variant-ligatures: none;
   text-rendering: geometricPrecision;
 }
 
 /* font scaler values */
-.name, .links, #nav, h2 { font-size: calc(var(--px) * 1.42); }
+.name, .links, #nav, h2 { font-size: calc(var(--px) * 1.42 * var(--text-mult)); }
 
 .glitch.on { background: var(--fg); color: var(--bg); } /* idk if im keeping this */
 
@@ -119,7 +118,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .name { top: 24px; right: var(--pad-w); color: var(--fg); }
-.links { top: 850px; right: var(--pad-w); color: var(--fg); }
+.links { bottom: var(--pad-w); right: var(--pad-w); color: var(--fg); }
 
 /* nav bar */
 #nav {
@@ -185,7 +184,7 @@ body.previewing #preview { opacity: 1; transform: none; }
 #project-view > * { max-width: var(--proj-page-width) ;}
 #project-view img { display: block; width: 100%; margin: 24px 0; background: #000; }
 #project-view .meta { font: 15px var(--font); padding-bottom: 0px; }
-#project-view .back:hover { text-decoration: underline; font-size:  }
+#project-view .back:hover { text-decoration: underline; }
 #project-view h2 { padding-top: 20px; padding-bottom: 20px; text-decoration: underline;}
 #project-view pre {
   margin-top: 24px; padding: 16px; overflow-x: auto;
@@ -210,7 +209,7 @@ body.previewing #preview { opacity: 1; transform: none; }
 .about p { 
   max-width: 71ch;
   margin-bottom: 52px;
-  font-size: calc(var(--px) * 0.8);
+  font-size: calc(var(--px) * 0.8 * var(--text-mult));
 }
 
 #gallery { padding: var(--field-top) var(--field-right) var(--field-bottom) var(--field-left); }
@@ -227,12 +226,6 @@ body.previewing #preview { opacity: 1; transform: none; }
 .text-row .text-left { grid-column: 1; grid-row: 2; margin: 0; }
 .text-row .text-right { grid-column: 2; grid-row: 2; margin: 0; text-align: right; }
 .text-row .text-center { grid-column: 1 / -1; width: var(--text-block-width); margin: 0 auto; text-align: center; }
-
-@media (max-width: 900px) {
-  .text-row { grid-template-columns: minmax(0, var(--text-block-width)); } /* Stacks on narrow screens */
-  .text-row > * { grid-column: 1; grid-row: auto; }
-  .text-row .text-right { text-align: left; }
-}
 
 .page { min-height: 100vh; padding: 140px 8vw 80px var(--nav-w); }
 
@@ -256,3 +249,78 @@ body.previewing #preview { opacity: 1; transform: none; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+
+/* ------ this section is for responsive scaling) ------ */
+
+
+/* dense screens */
+@media (min-resolution: 2dppx) { :root { --text-mult: 2; } }
+@media (min-resolution: 3dppx) { :root { --text-mult: 3; } }
+
+/* stack the two text blocks in the project view */
+@media (max-width: 900px) {
+  .text-row { grid-template-columns: minmax(0, var(--text-block-width)); }
+  .text-row > * { grid-column: 1; grid-row: auto; }
+  .text-row .text-right { text-align: left; }
+  .text-row .text-center { width: 100%; }
+}
+
+/* tablet and smaller */
+@media (max-width: 1024px) {
+  :root {
+    --cols: 2;
+    --card-w: 1fr;
+    --gap-x: 24px;
+    --gap-y: 24px;
+    --small-font: calc(var(--px) * max(1, var(--text-mult) - 1));   /* one whole step smaller than the desktop size */
+  }
+  #nav { font-size: var(--small-font); }
+  .name, .links { font-size: var(--small-font); }
+}
+
+/* phone: top bar with the name & links with a nav bar along the bottom. */
+@media (max-width: 700px) {
+  :root {
+    --cols: 1;
+    --nav-w: var(--pad-w);
+    --field-top: 24px;       /* the body padding below already clears the top bar */
+    --field-bottom: 24px;
+    --field-left: var(--pad-w);
+    --field-right: var(--pad-w);
+    --bar-h: 64px;           /* height of the top and bottom bars */
+    --bar-bg: var(--gd-bottom);
+  }
+
+  html { scroll-padding-top: var(--bar-h); scroll-padding-bottom: var(--bar-h); }  
+  body { padding: var(--bar-h) 0; }
+
+  /* top bar background */
+  body::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 7;
+    height: var(--bar-h); background: var(--bar-bg);
+  }
+  .name, .links {
+    top: 0; bottom: auto; height: var(--bar-h);
+    display: flex; align-items: center;
+    font-size: var(--small-font);
+  }
+  .name { left: var(--pad-w); right: auto; }
+  .links { right: var(--pad-w); }
+  #terminal { display: none; }
+
+  /* bottom bar */
+  #nav {
+    top: auto; bottom: 0; left: 0; right: 0; height: var(--bar-h);
+    flex-direction: row; align-items: center; justify-content: space-around; gap: 0;
+    padding: 0 var(--pad-w);
+    background: var(--bar-bg);
+  }
+  #nav a::before { content: none; }
+
+  /* content box: everything scrolls between the two bars */
+  .page, #about { padding: 24px var(--pad-w); }
+  .page, #about, .landing { min-height: calc(100svh - 2 * var(--bar-h)); }
+  #project-view { inset: var(--bar-h) 0; padding: 24px var(--pad-w); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
