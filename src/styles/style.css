@@ -73,7 +73,6 @@ body {
   color: var(--fg);
   font: 15px/1.6 var(--font);
   font-synthesis: none;
-  background: none;
 }
 
 h1 { font-size: calc(var(--px) * 1 * var(--text-mult)); }
@@ -168,6 +167,11 @@ body.previewing #preview { opacity: 1; transform: none; }
 
 /* making the background gradient apply to the project view */
 #project-view {
+  position: fixed; inset: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 140px 8vw 80px var(--nav-w);
+  font-synthesis: none;
+
   background-color: var(--gd-bottom);
   background-image: var(--grain), var(--gd);
   background-blend-mode: overlay, normal;
@@ -177,10 +181,6 @@ body.previewing #preview { opacity: 1; transform: none; }
 }
 
 /* in-page project view params */
-#project-view {
-  position: fixed; inset: 0; z-index: 6; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--bg); padding: 140px 8vw 80px var(--nav-w);
-}
 #project-view > * { max-width: var(--proj-page-width) ;}
 #project-view img { display: block; width: 100%; margin: 24px 0; background: #000; }
 #project-view .meta { font: 15px var(--font); padding-bottom: 0px; }
@@ -191,13 +191,27 @@ body.previewing #preview { opacity: 1; transform: none; }
   background: #000; color: #fff; font: 13px/1.6 var(--font);
 }
 
-/* font formatting */
-#project-view { font-synthesis: none; }   /* no faked bold or italic anywhere in the view */
-
 /* horizontal line */
 #project-view hr { height: 3px; border-width: 0; background-color: var(--fg)}
 /* block rules */
 #project-view .block { margin-bottom: 64px; }
+
+/* sticky back button WIP
+#project-view .back {
+  position: sticky; top: 24px; left: 1400px; z-index: 5;
+  display: flex; align-items: center; gap: .5em;
+  width: fit-content; min-height: 44px;
+  padding: 0 16px; margin-bottom: 24px;
+  font: 16px var(--font);
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+}
+#project-view .back::before { content: "←"; }
+#project-view .back:hover { background: var(--fg); color: var(--bg); text-decoration: none; }
+#project-view .back:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+*/
 
 /* about page config */
 #about {
@@ -273,10 +287,27 @@ body.previewing #preview { opacity: 1; transform: none; }
     --card-w: 1fr;
     --gap-x: 24px;
     --gap-y: 24px;
-    --small-font: calc(var(--px) * max(1, var(--text-mult) - 1));   /* one whole step smaller than the desktop size */
+    --ui-scale: 0.8;
   }
-  #nav { font-size: var(--small-font); }
-  .name, .links { font-size: var(--small-font); }
+
+  #nav, .name, .links {
+    font-size: max(16px, calc(var(--px) * 1.42 * var(--text-mult) * var(--ui-scale)));
+  }
+}
+
+/* making sure the text isnt weird */
+@media (max-width: 900px) {
+  .text-row { grid-template-columns: minmax(0, 60ch); }  /* full width on phones, capped for readability */
+  .text-row h2,
+  .text-row .text-left,
+  .text-row .text-right,
+  .text-row .text-center {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .text-row .text-right,
+  .text-row .text-center { text-align: left; }
+  .text-row .text-center { width: 100%; }
 }
 
 /* phone: top bar with the name & links with a nav bar along the bottom. */
@@ -289,7 +320,8 @@ body.previewing #preview { opacity: 1; transform: none; }
     --field-left: var(--pad-w);
     --field-right: var(--pad-w);
     --bar-h: 64px;           /* height of the top and bottom bars */
-    --bar-bg: var(--gd-bottom);
+    --bar-bg: var(--bg);
+    --ui-scale: 0.6;
   }
 
   html { scroll-padding-top: var(--bar-h); scroll-padding-bottom: var(--bar-h); }  
@@ -308,6 +340,9 @@ body.previewing #preview { opacity: 1; transform: none; }
   .name { left: var(--pad-w); right: auto; }
   .links { right: var(--pad-w); }
   #terminal { display: none; }
+
+  /* back button */
+  #project-view .back { top: 12px; }
 
   /* bottom bar */
   #nav {
