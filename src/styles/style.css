@@ -27,6 +27,13 @@
 
   /* font settings */
   --px: calc(1px / (0.04 * var(--dpr, 1)));   /* size where 1 font pixel = 1 screen pixel */
+  --ui-scale: 1;
+  --ui-size-small: calc(var(--px) * 2 * var(--text-mult) * var(--ui-scale));   /* name, links, h1, h2 */
+  --nav-size-small: calc(var(--px) * 1.9 * var(--text-mult) * var(--ui-scale));   /* navbar only */
+
+  --ui-size: calc(var(--px) * 1.42 * var(--text-mult) * var(--ui-scale));   /* name, links, h1, h2 */
+
+
   --font: "MainFont", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* and your terminal font here */
   --proj-page-width: 1000px;
@@ -75,7 +82,8 @@ body {
   font-synthesis: none;
 }
 
-h1 { font-size: calc(var(--px) * 1 * var(--text-mult)); }
+h1 { padding-bottom: 20px; }
+
 
 h2 { padding-bottom: 20px; }
 
@@ -97,7 +105,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* font scaler values */
-.name, .links, #nav, h2 { font-size: calc(var(--px) * 1.42 * var(--text-mult)); }
+.name, .links, h1, h2 { font-size: var(--ui-size); }
+#nav { font-size: var(--ui-size); }
 
 .glitch.on { background: var(--fg); color: var(--bg); } /* idk if im keeping this */
 
@@ -151,7 +160,7 @@ body.previewing #veil { opacity: var(--veil-opacity); }
 body.previewing #preview { opacity: 1; transform: none; }
 
 /* project gallery settings*/ 
-#projects { padding: var(--field-top) var(--field-right) var(--field-bottom) var(--field-left); }
+#projects { padding: 60px var(--field-right) var(--field-bottom) var(--field-left); }
 .project { display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; cursor: pointer; }
 .project img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--card-filter); }
 
@@ -169,7 +178,7 @@ body.previewing #preview { opacity: 1; transform: none; }
 #project-view {
   position: fixed; inset: 0;
   overflow-y: auto; overscroll-behavior: contain;
-  padding: 140px 8vw 80px var(--nav-w);
+  padding: var(--field-top) var(--field-right) var(--field-bottom) var(--field-left);
   font-synthesis: none;
 
   background-color: var(--gd-bottom);
@@ -217,13 +226,12 @@ body.previewing #preview { opacity: 1; transform: none; }
 #about {
   padding: var(--field-top) var(--field-right) var(--field-bottom) var(--field-left); 
   min-height: 100vh;
-  padding: 140px 8vw 80px var(--nav-w);
 }
 
 .about p { 
   max-width: 71ch;
   margin-bottom: 52px;
-  font-size: calc(var(--px) * 0.8 * var(--text-mult));
+  font-size: max(15px, calc(var(--px) * 0.8 * var(--text-mult) * var(--ui-scale)));
 }
 
 #gallery { padding: var(--field-top) var(--field-right) var(--field-bottom) var(--field-left); }
@@ -261,6 +269,17 @@ body.previewing #preview { opacity: 1; transform: none; }
   text-align: center;
 }
 
+.showreel{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#showreel { padding: var(--field-top) var(--field-right) var(--field-bottom) var(--field-left); }
+
+
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
@@ -290,9 +309,8 @@ body.previewing #preview { opacity: 1; transform: none; }
     --ui-scale: 0.8;
   }
 
-  #nav, .name, .links {
-    font-size: max(16px, calc(var(--px) * 1.42 * var(--text-mult) * var(--ui-scale)));
-  }
+  .name, .links, h1, h2 { font-size: max(16px, var(--ui-size-small)); }
+  #nav { font-size: max(14px, var(--nav-size-small)); }
 }
 
 /* making sure the text isnt weird */
@@ -321,7 +339,7 @@ body.previewing #preview { opacity: 1; transform: none; }
     --field-right: var(--pad-w);
     --bar-h: 64px;           /* height of the top and bottom bars */
     --bar-bg: var(--bg);
-    --ui-scale: 0.6;
+    --ui-scale: 0.5;
   }
 
   html { scroll-padding-top: var(--bar-h); scroll-padding-bottom: var(--bar-h); }  
@@ -335,7 +353,6 @@ body.previewing #preview { opacity: 1; transform: none; }
   .name, .links {
     top: 0; bottom: auto; height: var(--bar-h);
     display: flex; align-items: center;
-    font-size: var(--small-font);
   }
   .name { left: var(--pad-w); right: auto; }
   .links { right: var(--pad-w); }
@@ -353,9 +370,18 @@ body.previewing #preview { opacity: 1; transform: none; }
   }
   #nav a::before { content: none; }
 
+  /* phone: fixed, device-independent sizes (overrides the --px formula) */
+  #nav { font-size: clamp(12px, 3.4vw, 14px); }
+  .name, .links, h1, h2 { font-size: clamp(14px, 4vw, 17px); }
+
   /* content box: everything scrolls between the two bars */
   .page, #about { padding: 24px var(--pad-w); }
   .page, #about, .landing { min-height: calc(100svh - 2 * var(--bar-h)); }
   #project-view { inset: var(--bar-h) 0; padding: 24px var(--pad-w); }
   .grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* makes it so it doesn't flash when loading in */
+@media (min-resolution: 1.5dppx) { :root { --dpr: 1.5; } }
+@media (min-resolution: 2dppx) { :root { --text-mult: 2; --dpr: 2; } }
+@media (min-resolution: 3dppx) { :root { --text-mult: 3; --dpr: 3; } }
